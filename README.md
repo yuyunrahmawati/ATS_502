@@ -13,7 +13,7 @@
 ## Daftar Isi
 
 1. [Gambaran Singkat](#1-gambaran-singkat)
-2. [Istilah Penting (untuk Pemula)](#2-istilah-penting-untuk-pemula)
+2. [Istilah Penting](#2-istilah-penting)
 3. [Cara Kerja Sistem](#3-cara-kerja-sistem)
 4. [Peta Arena dan Rute Robot](#4-peta-arena-dan-rute-robot)
 5. [Penjelasan Setiap Komponen](#5-penjelasan-setiap-komponen)
@@ -24,7 +24,6 @@
 10. [Hasil Pengujian dan Bukti Foto](#10-hasil-pengujian-dan-bukti-foto)
 11. [Struktur Folder](#11-struktur-folder)
 12. [Pemecahan Masalah](#12-pemecahan-masalah)
-13. [Keterbatasan dan Pengembangan Berikutnya](#13-keterbatasan-dan-pengembangan-berikutnya)
 
 ---
 
@@ -70,9 +69,7 @@ Proyek ini adalah **simulasi** (tidak memakai robot fisik). Seluruh kegiatan ter
 
 Seluruh program berkomunikasi melalui topik ROS 2. File `generate_arena.py` menjadi **satu-satunya sumber koordinat arena**, sehingga Gazebo, RViz2, dan navigasi selalu memakai denah yang sama.
 
-![Diagram alur sistem ATS-502 Autonomous ASV](docs/diagram_alur.drawio.svg)
-
-*Diagram alur sistem ATS-502 Autonomous ASV (format `.drawio.svg` — dapat dibuka dan diedit langsung di [draw.io](https://app.diagrams.net/)).*
+![Diagram alur sistem ATS-502 Autonomous ASV](diagram_alur.png)
 
 **Alur:**
 
@@ -410,8 +407,7 @@ ATS_502/
 ├── run_camera.sh                 # Deteksi kamera dan viewer
 ├── run_nav.sh                    # Navigasi waypoint
 ├── waypoint_map.png              # Peta waypoint dan zona foto
-├── docs/
-│   └── diagram_alur.drawio.svg   # Diagram alur sistem (bisa diedit di draw.io)
+├── diagram_alur.png              # Diagram alur sistem
 ├── config/
 │   ├── arena_layout.json         # Koordinat arena (dihasilkan generator)
 │   └── arena_rviz.rviz           # Konfigurasi tampilan RViz2
@@ -454,5 +450,3 @@ ATS_502/
 | `ros2: command not found` | ROS belum di-*source* | Jalankan `source /opt/ros/jazzy/setup.bash` |
 | Tidak ada foto tersimpan | Node kamera tidak berjalan atau robot belum melewati waypoint 29–32 | Pastikan `run_camera.sh` aktif dan periksa `ros2 topic hz /camera/image_raw` |
 | Perilaku aneh atau robot tersendat | Ada node ganda dari sesi sebelumnya | Tutup semua terminal, lalu jalankan ulang dari awal. Pastikan hanya ada satu instans setiap komponen |
-
----
