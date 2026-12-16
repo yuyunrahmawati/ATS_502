@@ -1,0 +1,27 @@
+{
+  "object": "box_capture_green",
+  "color": "green",
+  "image": "20261027_160810_682836+0700_green_box_01.png",
+  "captured_at_local": "2026-10-27T16:08:10.682836+07:00",
+  "camera_topic": "/camera/image_raw",
+  "camera_stamp_sec": 313,
+  "camera_stamp_nanosec": 369000000,
+  "capture_waypoint": "track_20",
+  "robot_frame": "base_footprint",
+  "global_frame": "world",
+  "robot_pose": {
+    "x": 0.5900492595570204,
+    "y": 0.9348560415537374,
+    "yaw_rad": -0.9461553907407864,
+    "yaw_deg": -54.210710652998344
+  },
+  "detection": {
+    "bounding_box_xywh": [
+      166,
+      94,
+      168,
+      108
+    ],
+    "contour_area_px": 15956.0
+  }
+}
