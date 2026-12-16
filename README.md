@@ -70,22 +70,9 @@ Proyek ini adalah **simulasi** (tidak memakai robot fisik). Seluruh kegiatan ter
 
 Seluruh program berkomunikasi melalui topik ROS 2. File `generate_arena.py` menjadi **satu-satunya sumber koordinat arena**, sehingga Gazebo, RViz2, dan navigasi selalu memakai denah yang sama.
 
-```mermaid
-flowchart TD
-    A["generate_arena.py"] -->|"membuat"| B["worlds/arena.world"]
-    A -->|"membuat"| C["config/arena_layout.json"]
-    B --> D["Gazebo Sim (run_sim.sh)"]
-    C --> E["auto_nav.py (navigasi)"]
-    C --> F["arena_markers_pub.py (marker RViz2)"]
-    E -->|"/cmd_vel"| D
-    D -->|"/odom + TF"| E
-    D -->|"/camera/image_raw"| G["camera_capture.py (deteksi kamera)"]
-    E -->|"/nav/active_waypoint"| G
-    G -->|"foto PNG + JSON"| H["captured_images/"]
-    G -->|"/camera/detections/image_raw"| I["rqt_image_view"]
-    E -->|"/nav_path_strip"| J["RViz2"]
-    F -->|"/arena_markers"| J
-```
+![Diagram alur sistem ATS-502 Autonomous ASV](docs/diagram_alur.drawio.svg)
+
+*Diagram alur sistem ATS-502 Autonomous ASV (format `.drawio.svg` — dapat dibuka dan diedit langsung di [draw.io](https://app.diagrams.net/)).*
 
 **Alur:**
 
@@ -423,6 +410,8 @@ ATS_502/
 ├── run_camera.sh                 # Deteksi kamera dan viewer
 ├── run_nav.sh                    # Navigasi waypoint
 ├── waypoint_map.png              # Peta waypoint dan zona foto
+├── docs/
+│   └── diagram_alur.drawio.svg   # Diagram alur sistem (bisa diedit di draw.io)
 ├── config/
 │   ├── arena_layout.json         # Koordinat arena (dihasilkan generator)
 │   └── arena_rviz.rviz           # Konfigurasi tampilan RViz2
