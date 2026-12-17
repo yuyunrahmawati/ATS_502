@@ -174,23 +174,6 @@ Dua run (27 Okt 2026, 15:56 dan 16:08). Total **6 foto**, 3 foto per run.
 
 ---
 
-## 8. Keterbatasan
-
-- Safety hanya untuk bola statis yang terdaftar. Tidak ada deteksi rintangan tak dikenal atau bergerak.
-- Deteksi berbasis warna HSV. Peka terhadap perubahan pencahayaan dan warna.
-- Memerlukan `gnome-terminal` untuk `run_all.sh` dan desktop Linux untuk GUI.
-- Bukan paket `colcon`, jadi tidak ada direktori `launch/`.
-
-## 9. Saran Pengembangan
-
-1. Selidiki penyebab tidak ada foto biru di `track_19`, lalu sesuaikan ambang deteksi atau pose.
-2. Tambahkan sensor jarak (LiDAR) untuk menghindari rintangan umum.
-3. Ganti pemicu waypoint tetap dengan trigger berbasis jarak ke objek.
-4. Ubah ke paket ROS 2 dengan `launch/` agar peluncuran lebih terstandar.
-5. Tambahkan pengujian otomatis untuk generator arena dan logika waypoint.
-
----
-
-## 10. Kesimpulan
+## 8. Kesimpulan
 
 Proyek ini menunjukkan alur otonom penuh dalam simulasi: **generator arena → navigasi Pure Pursuit → deteksi dan capture kamera → visualisasi RViz**. Hasil dua run konsisten dan portabel, karena path aset relatif terhadap hasil clone. Pengembangan berikutnya difokuskan pada penghindaran rintangan dan ketangguhan deteksi.
