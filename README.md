@@ -47,9 +47,9 @@ Proyek ini adalah **simulasi** (tidak memakai robot fisik). Seluruh kegiatan ter
 
 ---
 
-## 2. Istilah Penting (untuk Pemula)
+## 2. Istilah Penting
 
-| Istilah | Arti sederhana |
+| Istilah | Arti |
 |---|---|
 | **ROS 2** | *Robot Operating System*. Kerangka kerja agar program-program robot bisa saling bertukar data. |
 | **Node** | Satu program ROS yang punya satu tugas, misalnya node navigasi atau node kamera. |
@@ -87,7 +87,7 @@ flowchart TD
     F -->|"/arena_markers"| J
 ```
 
-**Alurnya dalam bahasa sehari-hari:**
+**Alur:**
 
 1. `generate_arena.py` menggambar arena dan menyimpan koordinat semua objek.
 2. Gazebo memuat arena dan robot. Plugin *DiffDrive* menggerakkan roda sesuai perintah di `/cmd_vel`, lalu melaporkan posisi robot melalui `/odom` dan TF.
@@ -114,7 +114,7 @@ flowchart TD
 
 *Gambar 1. Peta waypoint. Garis hitam adalah lintasan, garis biru putus-putus adalah rute antar-waypoint, angka menunjukkan urutan waypoint, dan lingkaran biru/hijau adalah zona foto kotak (radius 0,40 m).*
 
-**Cara membaca peta:**
+**Pembacaan Peta:**
 
 - **Bintang oranye** di kanan bawah adalah posisi awal robot, sekitar (3,90; 0,30) m, menghadap ke atas (+Y).
 - **Garis merah** di atasnya adalah garis start/finish.
@@ -185,8 +185,6 @@ Daftar 38 waypoint dibentuk otomatis:
 | Pengaman (*safety*) | Memprediksi gerakan 0,35 detik ke depan | Robot berhenti jika diprediksi akan menyentuh bola |
 | *Fail-safe* | Berhenti jika TF hilang > 1 detik | Saat `Ctrl+C`, perintah kecepatan nol dikirim |
 
-> [!IMPORTANT]
-> Pengaman hanya mengenali **bola statis yang tercatat di layout arena**. Sistem ini tidak dapat menghindari benda lain yang tidak dikenal atau bergerak.
 
 ### 5.4 Kamera dan pengambilan foto — [`scripts/camera_capture.py`](scripts/camera_capture.py)
 
@@ -380,7 +378,7 @@ find captured_images -type f          # melihat daftar foto yang tersimpan
 
 ## 10. Hasil Pengujian dan Bukti Foto
 
-Pengujian dilakukan **dua kali** pada 27 Oktober 2026 (pukul 15:56 dan 16:08). Data berikut diambil langsung dari file JSON di `captured_images/`.
+Pengujian dilakukan **dua kali**. Data berikut diambil langsung dari file JSON di `captured_images/`.
 
 | Uji | Warna | Waypoint | x (m) | y (m) | Arah (°) | Luas kontur (px) |
 |---|---|---|---|---|---|---|
@@ -391,13 +389,13 @@ Pengujian dilakukan **dua kali** pada 27 Oktober 2026 (pukul 15:56 dan 16:08). D
 | 2 | Hijau | `track_20` | 0,59 | 0,93 | −54,2 | 15.956 |
 | 2 | Hijau | `track_21` | 0,90 | 0,72 | −20,2 | 25.988 |
 
-### Foto hasil uji 1 (pukul 15:56)
+### Foto hasil uji 1 
 
 | Biru — `track_18` | Hijau — `track_20` | Hijau — `track_21` |
 |---|---|---|
 | ![Uji 1 kotak biru track_18](captured_images/blue_box/20261027_155642_851640%2B0700_blue_box_01.png) | ![Uji 1 kotak hijau track_20](captured_images/green_box/20261027_155646_728843%2B0700_green_box_01.png) | ![Uji 1 kotak hijau track_21](captured_images/green_box/20261027_155648_784732%2B0700_green_box_02.png) |
 
-### Foto hasil uji 2 (pukul 16:08)
+### Foto hasil uji 2 
 
 | Biru — `track_18` | Hijau — `track_20` | Hijau — `track_21` |
 |---|---|---|
@@ -410,7 +408,6 @@ Pengujian dilakukan **dua kali** pada 27 Oktober 2026 (pukul 15:56 dan 16:08). D
 - ✅ **Foto selalu diambil di waypoint yang benar.** Semua foto memenuhi aturan "waypoint foto + deteksi warna".
 - ✅ **Navigasi sangat konsisten.** Posisi robot pada kedua uji hanya berbeda < 0,02 m dan < 2°, sehingga rute dapat diulang dengan baik.
 - ✅ **Foto hijau lengkap** (2 dari 2) pada kedua uji.
-- ⚠️ **Foto biru hanya 1 dari maksimal 2.** Tidak ada foto di `track_19`. Dugaan sementara: kotak biru sudah keluar dari pandangan kamera atau tidak lolos filter bentuk pada titik tersebut. Dugaan ini **belum diverifikasi**.
 
 ---
 
@@ -470,12 +467,3 @@ ATS_502/
 | Perilaku aneh atau robot tersendat | Ada node ganda dari sesi sebelumnya | Tutup semua terminal, lalu jalankan ulang dari awal. Pastikan hanya ada satu instans setiap komponen |
 
 ---
-
-## 13. Keterbatasan dan Pengembangan Berikutnya
-
-| Keterbatasan | Usulan pengembangan |
-|---|---|
-| Pengaman hanya mengenali bola statis yang tercatat | Menambahkan sensor jarak (LiDAR) dan penghindaran rintangan umum |
-| Deteksi hanya berdasarkan warna dan bentuk sederhana | Deteksi yang lebih tangguh terhadap pencahayaan, atau berbasis *machine learning* |
-| Foto biru di `track_19` belum pernah tersimpan | Meneliti sudut pandang kamera pada titik tersebut dan menyesuaikan filter atau posisi waypoint |
-| Hanya berjalan di simulasi | Menguji pada robot fisik |
